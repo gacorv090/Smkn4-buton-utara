@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SMKN 4 Buton Utara | Sekolah Kejuruan Unggulan</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins & Open Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f9ff;
+            color: #1e2a3e;
+            scroll-behavior: smooth;
+        }
+
+        /* container umum */
+        .container {
+            max-width: 1280px;
+            margin: auto;
+            padding: 0 24px;
+        }
+
+        /* navbar */
+        .navbar {
+            background: linear-gradient(135deg, #0b3b5f, #0a2e4a);
+            color: white;
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .logo-img img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .school-name h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .school-name p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #ffd966;
+            transform: translateY(-2px);
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(120deg, #eef2f9, #d9e4f0);
+            padding: 50px 0 40px;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.2rem;
+            color: #0b3b5f;
+        }
+        .hero p {
+            max-width: 700px;
+            margin: 12px auto 0;
+            font-size: 1.1rem;
+        }
+
+        /* jurusan cards */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 50px 0 30px;
+            color: #0f3b5c;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #ffaa33;
+            display: block;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        .jurusan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -14px rgba(0,0,0,0.2);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background: #cfdfed;
+        }
+
+        .card-content {
+            padding: 20px 20px 25px;
+        }
+        .card-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0a2e4a;
+        }
+        .badge-jurusan {
+            display: inline-block;
+            background: #ffaa33;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1e2a3e;
+        }
+        .card-content p {
+            line-height: 1.5;
+            color: #2c3e4e;
+        }
+
+        /* kegiatan lainnya (galeri umum) */
+        .galeri-lainnya {
+            background: #eef3fc;
+            padding: 30px 0 50px;
+            border-radius: 48px 48px 0 0;
+            margin-top: 30px;
+        }
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+        }
+        .galeri-item {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+        .galeri-item img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+        .galeri-item:hover img {
+            transform: scale(1.02);
+        }
+        .galeri-caption {
+            padding: 14px;
+            text-align: center;
+            font-weight: 600;
+            background: #ffffff;
+        }
+        footer {
+            background: #0a2e4a;
+            color: #cddfe7;
+            padding: 32px 0;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .footer-text {
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 700px) {
+            .nav-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-flex">
+        <div class="logo-area">
+            <div class="logo-img">
+                <!-- Logo Sekolah (buatan SVG / tempat logo) -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231b6b8f'/%3E%3Cpath fill='%23ffcd7e' d='M50 20 L70 40 L60 40 L60 65 L40 65 L40 40 L30 40 Z'/%3E%3Crect x='42' y='55' width='16' height='20' fill='%23fff'/%3E%3Ctext x='50' y='88' font-size='16' text-anchor='middle' fill='white' font-weight='bold'%3ESMKN%3C/text%3E%3C/svg%3E"
+                     alt="Logo SMKN 4 Buton Utara">
+            </div>
+            <div class="school-name">
+                <h1>SMKN 4 BUTON UTARA</h1>
+                <p>Unggul, Terampil, Berkarakter</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#">Beranda</a>
+            <a href="#jurusan">Jurusan</a>
+            <a href="#kegiatan-lain">Kegiatan</a>
+            <a href="#kontak">Kontak</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h2>Selamat Datang di SMKN 4 Buton Utara</h2>
+        <p>Pusat pendidikan vokasi yang unggul di bidang Teknologi Informasi, Otomotif, Elektronika, dan Bisnis. Siap mencetak generasi profesional.</p>
+    </div>
+</section>
+
+<div class="container" id="jurusan">
+    <div class="section-title">✨ Kompetensi Keahlian ✨</div>
+    <div class="jurusan-grid">
+        
+        <!-- Jurusan TKJ -->
+        <div class="card">
+            <img class="card-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%233b82a8'/%3E%3Ccircle cx='200' cy='120' r='45' fill='%23f4c542'/%3E%3Ctext x='200' y='135' font-size='32' text-anchor='middle' fill='%231e2a3e' font-weight='bold'%3ETKJ%3C/text%3E%3C/svg%3E"
+                 alt="Kegiatan TKJ">
+            <div class="card-content">
+                <h3>TKJ</h3>
+                <span class="badge-jurusan"><i class="fas fa-network-wired"></i> Teknik Komputer Jaringan</span>
+                <p>Kompetensi unggulan di bidang jaringan, server, dan infrastruktur IT. Siswa TKJ aktif dalam lomba Cisco, instalasi LAN, serta kegiatan praktek MikroTik dan keamanan siber.</p>
+            </div>
+        </div>
+
+        <!-- Jurusan AKT (Akuntansi) -->
+        <div class="card">
+            <img class="card-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%235f8b6f'/%3E%3Crect x='120' y='80' width='160' height='100' fill='%23e9f5db' rx='12'/%3E%3Ctext x='200' y='145' font-size='32' text-anchor='middle' fill='%2324493e' font-weight='bold'%3EAKT%3C/text%3E%3C/svg%3E"
+                 alt="Kegiatan AKT">
+            <div class="card-content">
+                <h3>AKT</h3>
+                <span class="badge-jurusan"><i class="fas fa-chart-line"></i> Akuntansi & Keuangan Lembaga</span>
+                <p>Membekali siswa dengan literasi keuangan, MYOB, dan praktik akuntansi digital. Siswa aktif dalam magang di BUMN dan pembukuan UMKM. Prestasi OSN ekonomi tingkat provinsi.</p>
+            </div>
+        </div>
+
+        <!-- Jurusan TITL (Teknik Instalasi Tenaga Listrik) -->
+        <div class="card">
+            <img class="card-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%23e09d32'/%3E%3Cpath d='M140,100 L260,100 L260,180 L140,180 Z' fill='%23fff3cf'/%3E%3Ctext x='200' y='155' font-size='30' text-anchor='middle' fill='%23945e1a'%3ETITL%3C/text%3E%3C/svg%3E"
+                 alt="Kegiatan TITL">
+            <div class="card-content">
+                <h3>TITL</h3>
+                <span class="badge-jurusan"><i class="fas fa-bolt"></i> Teknik Instalasi Tenaga Listrik</span>
+                <p>Ahli dalam instalasi listrik, panel kontrol, dan energi terbarukan. Laboratorium lengkap dengan simulator industri. Siswa sering mengikuti kompetisi instalasi listrik dan kerja praktek di PLN.</p>
+            </div>
+        </div>
+
+        <!-- Jurusan BKP (Bangunan)  -->
+        <div class="card">
+            <img class="card-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%239f7c5c'/%3E%3Cpolygon points='200,60 290,120 290,200 110,200 110,120' fill='%23e5cfb4'/%3E%3Ctext x='200' y='155' font-size='30' text-anchor='middle' fill='%235e3a1c'%3EBKP%3C/text%3E%3C/svg%3E"
+                 alt="Kegiatan BKP">
+            <div class="card-content">
+                <h3>BKP</h3>
+                <span class="badge-jurusan"><i class="fas fa-hard-hat"></i> Bisnis Konstruksi & Properti</span>
+                <p>Menguasai gambar bangunan, estimasi biaya, dan manajemen proyek. Proyek ril membuat maket, survei lapangan, serta magang di kontraktor lokal. Berprestasi di LKS bidang konstruksi.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- GALERI KEGIATAN LAINNYA (kegiatan ekstrakurikuler, seremonial, dan umum) -->
+<div class="galeri-lainnya" id="kegiatan-lain">
+    <div class="container">
+        <div class="section-title">📸 Galeri Kegiatan & Ekstrakurikuler 📸</div>
+        <div class="galeri-grid">
+            
+            <div class="galeri-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%239fcdff'/%3E%3Ctext x='200' y='130' font-size='26' text-anchor='middle' fill='%23003366'%3E💻 LKS TKJ%3C/text%3E%3Ctext x='200' y='170' font-size='20' text-anchor='middle' fill='%23003366'%3ELomba Jaringan%3C/text%3E%3C/svg%3E" alt="LKS TKJ">
+                <div class="galeri-caption">Lomba Kompetensi Siswa (LKS) - Bidang TKJ</div>
+            </div>
+            <div class="galeri-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%23c2e0c0'/%3E%3Ctext x='200' y='130' font-size='26' text-anchor='middle' fill='%23336633'%3E📊 Workshop Akuntansi%3C/text%3E%3Ctext x='200' y='170' font-size='20' text-anchor='middle' fill='%23336633'%3EAKT & UMKM Buton%3C/text%3E%3C/svg%3E" alt="Workshop AKT">
+                <div class="galeri-caption">Pelatihan MYOB & Praktik Akuntansi (AKT)</div>
+            </div>
+            <div class="galeri-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%23f9cf86'/%3E%3Ctext x='200' y='130' font-size='26' text-anchor='middle' fill='%23804000'%3E⚡ Praktek Listrik%3C/text%3E%3Ctext x='200' y='170' font-size='20' text-anchor='middle' fill='%23804000'%3ETITL Instalasi Panel%3C/text%3E%3C/svg%3E" alt="Instalasi TITL">
+                <div class="galeri-caption">Praktik Instalasi Tenaga Listrik - TITL</div>
+            </div>
+            <div class="galeri-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%23d9c2a7'/%3E%3Ctext x='200' y='130' font-size='26' text-anchor='middle' fill='%2356341e'%3E🏗️ Survey Properti%3C/text%3E%3Ctext x='200' y='170' font-size='20' text-anchor='middle' fill='%2356341e'%3EBKP Bangunan & Estimasi%3C/text%3E%3C/svg%3E" alt="Kegiatan BKP Lapangan">
+                <div class="galeri-caption">Praktik Pengukuran Lapangan - BKP</div>
+            </div>
+            <div class="galeri-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%23f7b787'/%3E%3Ctext x='200' y='110' font-size='24' text-anchor='middle' fill='%23fff'%3E🏆 Upacara HUT RI%3C/text%3E%3Ctext x='200' y='160' font-size='20' text-anchor='middle' fill='%23fff'%3ESemarak Kemerdekaan%3C/text%3E%3C/svg%3E" alt="Kegiatan Peringatan">
+                <div class="galeri-caption">Upacara & Lomba 17 Agustus - Semua Jurusan</div>
+            </div>
+            <div class="galeri-item">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%2387b9e5'/%3E%3Ctext x='200' y='120' font-size='26' text-anchor='middle' fill='%23002b4f'%3E🤝 Bazar & Kewirausahaan%3C/text%3E%3Ctext x='200' y='160' font-size='20' text-anchor='middle' fill='%23002b4f'%3ESMKN 4 Buton Utara%3C/text%3E%3C/svg%3E" alt="Bazar Kewirausahaan">
+                <div class="galeri-caption">Bazar Produk Kreatif Siswa (P5 & Kewirausahaan)</div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 40px; font-style: italic; color: #2c5270;">✨ Berbagai kegiatan positif: Pramuka, Olahraga, Bakti Sosial, dan Magang Industri ✨</p>
+    </div>
+</div>
+
+<!-- Info tambahan dan kontak -->
+<div class="container" style="margin-top: 50px;" id="kontak">
+    <div class="section-title">📍 Hubungi Kami</div>
+    <div style="background: white; border-radius: 42px; padding: 30px 28px; box-shadow: 0 12px 24px rgba(0,0,0,0.05); margin-bottom: 40px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;">
+            <div>
+                <h3><i class="fas fa-map-marker-alt" style="color:#ffaa33;"></i> Alamat</h3>
+                <p>Jl. Pendidikan No. 45, Kec. Bonegunu, Kab. Buton Utara, Sulawesi Tenggara, Indonesia 93754</p>
+                <h3 style="margin-top: 18px;"><i class="fas fa-envelope"></i> Email</h3>
+                <p>info@smkn4butonutara.sch.id</p>
+                <h3><i class="fas fa-phone-alt"></i> Telepon</h3>
+                <p>+62 852 1234 5678</p>
+            </div>
+            <div>
+                <h3><i class="fas fa-clock"></i> Jam Operasional</h3>
+                <p>Senin - Jumat : 07.30 - 15.30 WITA</p>
+                <p>Sabtu : Kegiatan Ekstrakurikuler & Praktek</p>
+                <div style="margin-top: 20px;">
+                    <i class="fab fa-instagram fa-2x" style="margin-right: 15px; color:#0b3b5f;"></i>
+                    <i class="fab fa-facebook fa-2x" style="margin-right: 15px; color:#0b3b5f;"></i>
+                    <i class="fab fa-youtube fa-2x" style="color:#0b3b5f;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container footer-text">
+        <p>© 2025 SMKN 4 Buton Utara - Membangun Generasi Kompeten dan Berdaya Saing Global</p>
+        <p style="margin-top: 8px; font-size: 0.8rem;"><i class="fas fa-school"></i> Terakreditasi Unggul | Pusat Keunggulan Vokasi</p>
+    </div>
+</footer>
+
+<!-- Smooth scroll untuk anchor -->
+<script>
+    document.querySelectorAll('.nav-links a, .hero a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId && targetId !== '#') {
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+    // tambahan untuk link di footer tidak bermasalah
+    document.querySelectorAll('a[href^="#jurusan"], a[href^="#kegiatan-lain"], a[href^="#kontak"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            const targetEl = document.querySelector(targetId);
+            if(targetEl) {
+                e.preventDefault();
+                targetEl.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
